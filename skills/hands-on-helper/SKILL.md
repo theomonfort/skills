@@ -14,8 +14,7 @@ Keep these links visible in answers so participants can click them:
 
 | Resource | Link | Use for |
 | --- | --- | --- |
-| Hands-on guide (local) | http://localhost:8765/github-copilot-workshop/custom/handson/index.html#0 | The local workshop page used during the session |
-| Hands-on guide (public) | https://theomonfort.github.io/2026-Github-Copilot-Workshop/github-copilot-workshop/custom/handson/ | Public copy of the workshop instructions |
+| Hands-on guide | https://theomonfort.github.io/theomonfort/handson/intro | Workshop instructions |
 | Workshop template repo | https://github.com/theomonfort/Github-copilot-workshop | The repo participants must copy with **Use this template** |
 | Copilot Playbook | https://theomonfort.github.io/theomonfort/playbook/ | Main reference site for the concepts |
 | Skills repo | https://github.com/theomonfort/skills | Skills used by the workshop, including `github-issues` and this helper |
@@ -34,8 +33,7 @@ If the user invokes the skill without a specific problem, answer with:
 ```markdown
 Here are the workshop starting points:
 
-- Hands-on guide: http://localhost:8765/github-copilot-workshop/custom/handson/index.html#0
-- Public guide: https://theomonfort.github.io/2026-Github-Copilot-Workshop/github-copilot-workshop/custom/handson/
+- Hands-on guide: https://theomonfort.github.io/theomonfort/handson/intro
 - Template repo to copy: https://github.com/theomonfort/Github-copilot-workshop
 - Copilot Playbook: https://theomonfort.github.io/theomonfort/playbook/
 - Presenter: Theo Monfort
@@ -51,7 +49,7 @@ When a participant asks "what repo do I clone/use?" or "how do I start?", answer
 2. Click **Use this template -> Create a new repository**.
 3. Create the repository under the private organization used for the workshop.
 4. Open it with **Code -> Codespaces -> Create codespace on main**.
-5. Follow the hands-on guide: http://localhost:8765/github-copilot-workshop/custom/handson/index.html#0.
+5. Follow the hands-on guide: https://theomonfort.github.io/theomonfort/handson/intro.
 
 Do not tell participants to clone `theomonfort/skills` as the project repo. `theomonfort/skills` is only the skill package used during the workshop.
 
@@ -67,14 +65,12 @@ Use these links when explaining the "why" behind a step:
 | Agent Skills | https://theomonfort.github.io/theomonfort/playbook/agent-skills |
 | Copilot Chat | https://theomonfort.github.io/theomonfort/playbook/copilot-chat/ |
 | Copilot Code Review | https://theomonfort.github.io/theomonfort/playbook/copilot-code-review/?present=1 |
-| Dependabot | http://127.0.0.1:4321/theomonfort/playbook/dependabot |
+| Dependabot | https://theomonfort.github.io/theomonfort/playbook/dependabot/ |
 | GitHub Actions | https://theomonfort.github.io/theomonfort/playbook/github-actions/?present=1 |
 | Cloud Agent | https://theomonfort.github.io/theomonfort/playbook/cloud-agent/?present=1 |
 | Hooks | https://theomonfort.github.io/theomonfort/playbook/hooks/ |
 | Copilot CLI | https://theomonfort.github.io/theomonfort/playbook/cli/ |
 | Agentic Workflow | https://theomonfort.github.io/theomonfort/playbook/agentic-workflow |
-
-If a localhost playbook link does not open, use the public playbook root and navigate from there: https://theomonfort.github.io/theomonfort/playbook/.
 
 ## Workshop step map
 
@@ -127,8 +123,6 @@ Common fixes:
 | --- | --- |
 | "I don't know which repo to use" | Use the template repo: https://github.com/theomonfort/Github-copilot-workshop |
 | Skill does not trigger | Install with `gh skill install theomonfort/skills github-issues`, then start a new Copilot Chat session |
-| Local hands-on page does not open | Use the public guide: https://theomonfort.github.io/2026-Github-Copilot-Workshop/github-copilot-workshop/custom/handson/ |
-| Playbook localhost link does not open | Use https://theomonfort.github.io/theomonfort/playbook/ |
 | User is in the wrong repository | Tell them to switch to their copied workshop repository |
 | Codespaces is missing | Use **Code -> Codespaces -> Create codespace on main** from the copied workshop repo |
 
