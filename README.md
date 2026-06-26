@@ -37,6 +37,7 @@ gh skill update --all
 | [github-support](skills/github-support/) | Answer GitHub support questions from public sources only, with exact URLs, quoted evidence, and mandatory double-checking. |
 | [md-slides-creator](skills/md-slides-creator/) | Author a single Markdown file that doubles as a long-form doc AND a slide deck (one slide per `## H2`). Captures the conventions used by the [theomonfort playbook](https://theomonfort.github.io/theomonfort/playbook/) — frontmatter schema, hero-quote variants, comparison tables, callout patterns, link groups. |
 | [research-codebase](skills/research-codebase/) | Research and document how an existing codebase works by coordinating parallel exploration and synthesizing findings. |
+| [prototyper](skills/prototyper/) | Generate a single self-contained HTML file with 10 visually distinct design propositions for one UI component (TOC, progress bar, tabs, cards, buttons…), all grounded in the [theomonfort playbook](https://theomonfort.github.io/theomonfort/playbook/)'s retro-JRPG universe but pushed in different directions to open the design vision. A throwaway comparison artifact to pick from before building. |
 | [write-a-skill](skills/write-a-skill/) | Create new agent skills with a concise `SKILL.md`, progressive disclosure, references, and optional scripts. |
 
 ## Validate
