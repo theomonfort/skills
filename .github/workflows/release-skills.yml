@@ -1,0 +1,65 @@
+name: Release skills
+
+# Publish a new GitHub release whenever the skills change on main, so that
+# `gh skill install <repo> <skill>` (which resolves the latest release) always
+# sees the current set of skills. The version tag is auto-bumped (minor); use
+# the manual trigger to publish an explicit tag.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Explicit version tag (e.g. v0.5.0). Leave blank to auto-bump the minor version.'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-skills
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Validate skills
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh skill publish --dry-run
+
+      - name: Determine version tag
+        id: tag
+        run: |
+          set -euo pipefail
+          input="${{ github.event.inputs.tag }}"
+          if [ -n "$input" ]; then
+            tag="$input"
+          else
+            latest=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' | sort -V | tail -1)
+            latest="${latest:-v0.0.0}"
+            ver="${latest#v}"
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$ver"
+            tag="v${MAJOR}.$((MINOR + 1)).0"
+          fi
+          echo "Next release tag: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "${{ steps.tag.outputs.tag }}" \
+            --target "${{ github.sha }}" \
+            --title "${{ steps.tag.outputs.tag }}" \
+            --generate-notes
